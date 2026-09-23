@@ -1,3 +1,5 @@
+
+
 # Chemical Structure Renderer Plugin for Obsidian
 
 This plugin, empowered by [Ketcher](https://github.com/epam/ketcher), [Indigo](https://github.com/epam/Indigo), and inspired by [Obsidian-Chem](https://github.com/Acylation/obsidian-chem), enable visualization of chemical structures right in your Obsidian notes. Also, a special thank you to OpenAI's GPT-4 for contributing to this project.
@@ -42,7 +44,7 @@ Examples:
 Due to overlapping functionalities, please be aware that this plugin may conflict with the [Obsidian-Chem](https://github.com/Acylation/obsidian-chem) plugin, as both plugins transform 'smiles' code blocks. Therefore, we recommend not enabling both plugins simultaneously to avoid any potential issues.
 
 ## Settings
-In the plugin settings, you can specify the width and format of the rendered image and the server address to use for rendering.
+In the plugin settings, you can specify the width (in pixels) and format of the rendered image and the server address to use for rendering.
 
 ## Render service
 In the settings, the 'server' field is set to a ketcher + indigo service hosted by epam.
