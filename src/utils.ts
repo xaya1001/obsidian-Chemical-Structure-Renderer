@@ -12,6 +12,14 @@ export function parseStructureLine(line: string) {
   };
 }
 
+export function splitCaption(caption: string) {
+  const colon = caption.search(/[:：]/);
+  if (colon < 0 || !caption.slice(0, colon).trim() || !caption.slice(colon + 1).trim()) {
+    return { bold: caption, regular: '' };
+  }
+  return { bold: caption.slice(0, colon), regular: caption.slice(colon) };
+}
+
 export function imageDataUrl(format: ImageFormat, data: string): string {
   const mime = format === 'image/svg;base64' ? 'image/svg+xml' : 'image/png';
   return `data:${mime};base64,${data}`;
@@ -19,6 +27,15 @@ export function imageDataUrl(format: ImageFormat, data: string): string {
 
 export function renderUrl(server: string): string {
   return server.trim().replace(/\/+$/, '') + '/v2/indigo/render';
+}
+
+export function renderBody(smiles: string, format: ImageFormat): string {
+  return JSON.stringify({
+    struct: smiles,
+    query: '',
+    output_format: format,
+    options: { 'render-bond-length': 37 },
+  });
 }
 
 export function normalizeWidth(value: unknown): string {

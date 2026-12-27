@@ -6,13 +6,16 @@ This plugin, empowered by [Ketcher](https://github.com/epam/ketcher), [Indigo](h
 This plugin allows you to represent chemical compounds in your notes using the SMILES notation. By simply writing the SMILES string inside a code block tagged with 'smiles', the plugin will render a visual representation of the chemical structure in the live preview mode.
 
 ## Usage
-Install the plugin and write one structure or reaction per line in a `smiles` code block. Switch to Live Preview or Reading view to see the images. Click an image to copy its SMILES, including any CXSMILES extension, without the caption.
+Install the plugin and write one structure or reaction per line in a `smiles` code block. Switch to Live Preview or Reading view to see the images. Click an image or focus it and press Enter or Space to copy its SMILES, including any CXSMILES extension, without the caption.
 
-Add `::` followed by a compound number or name to show a caption below the image. Only the first `::` separates the caption. You can mix labeled and unlabeled structures in one block.
+Add `::` followed by a compound number or name to show a centered, bold caption below the image. Only the first `::` separates the caption. For labels like **92**: Aspirin, use `:` or `：` between the number and name. When both sides of the first colon contain text, only the part before it is bold.
+
+You can mix labeled and unlabeled structures in one block. Each row centers the structures vertically and aligns the first lines of their captions.
 
     ```smiles
     CC#N :: 1
-    CCO :: Ethanol
+    CCO :: 1a
+    CC(=O)Oc1ccccc1C(=O)O :: 92: Aspirin
     CC(=O)O
     ```
 
@@ -53,7 +56,7 @@ Support for individual CXSMILES extensions depends on the configured Indigo serv
 Due to overlapping functionalities, please be aware that this plugin may conflict with the [Obsidian-Chem](https://github.com/Acylation/obsidian-chem) plugin, as both plugins transform 'smiles' code blocks. Therefore, we recommend not enabling both plugins simultaneously to avoid any potential issues.
 
 ## Settings
-Choose SVG or PNG, the rendering server, and an image width in pixels. Enter a positive whole number. An empty or invalid width resets to 300.
+Choose SVG or PNG, the rendering server, and a maximum image width in pixels. This sets the grid column width. Images keep their original size unless they need to shrink to fit the column or the note. Enter a positive whole number. An empty or invalid width resets to 300.
 
 **Dark mode** controls how images appear on dark screens.
 
@@ -66,7 +69,9 @@ Light themes, printing, and PDF exports use the original image colors.
 ## Render service
 In the settings, the 'server' field is set to a ketcher + indigo service hosted by epam.
 
-The plugin sends each structure without its caption to the server. It requests multiple lines in parallel and displays them in note order. It keeps up to 200 images in memory per plugin session, reusing them for the same server, format, and SMILES.
+The plugin sends each structure without its caption to the server. It requests a 37 px bond length so structures that fit the column share the same scale. Wider images shrink proportionally, including their bonds and atom labels.
+
+The plugin requests multiple lines in parallel and displays them in note order. It keeps up to 200 images in memory per plugin session, reusing them for the same server, format, and SMILES.
 
 server: `https://lifescience.opensource.epam.com`
 
