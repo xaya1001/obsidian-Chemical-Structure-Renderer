@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.1 - 2026-12-27
+
+### Changed
+
+- Multiple structures now appear in a journal-style grid with more space between rows and columns. Each row centers the structures vertically and aligns compound numbers on a common baseline.
+- Indigo now renders structures with `render-bond-length: 37` so bonds and atom labels share a consistent scale. Small images stay at their original size. Only images wider than the configured limit or the available space shrink proportionally.
+- Standalone numbers and labels are bold. In captions such as **92**: Aspirin, only the number is bold. The colon and name use regular weight. Both `:` and `：` work as separators.
+
 ## 1.3.0 - 2026-12-27
 
 ### Added

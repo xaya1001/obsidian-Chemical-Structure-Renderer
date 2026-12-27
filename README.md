@@ -8,9 +8,13 @@ This plugin allows you to represent chemical compounds in your notes using the S
 ## Usage
 Install the plugin and write one structure or reaction per line in a `smiles` code block. Switch to Live Preview or Reading view to see the images. Click an image or focus it and press Enter or Space to copy its SMILES, including any CXSMILES extension, without the caption.
 
-Add `::` followed by a compound number or name to show a centered, bold caption below the image. Only the first `::` separates the caption. For labels like **92**: Aspirin, use `:` or `：` between the number and name. When both sides of the first colon contain text, only the part before it is bold.
+### Journal-style grids and captions
 
-You can mix labeled and unlabeled structures in one block. Each row centers the structures vertically and aligns the first lines of their captions.
+In 1.3.1, multiple structures in one block form a grid with extra space between rows and columns. Each row centers the structures vertically and aligns the first lines of their captions on a common baseline.
+
+Indigo draws bonds at 37 px to keep bond lengths and atom labels consistent. Small images stay at their original size. Wider images shrink proportionally to fit the maximum image width (300 px by default) or the note, whichever is narrower.
+
+Use `::` to add a centered caption. Only the first `::` separates the caption from the SMILES. You can mix labeled and unlabeled structures.
 
     ```smiles
     CC#N :: 1
@@ -18,6 +22,8 @@ You can mix labeled and unlabeled structures in one block. Each row centers the 
     CC(=O)Oc1ccccc1C(=O)O :: 92: Aspirin
     CC(=O)O
     ```
+
+Standalone labels such as **1** and **1a** appear in bold. In **92**: Aspirin, the colon and name use regular weight. When the first `:` or `：` has text on both sides, only the text before it is bold.
 
 ### Structures and reactions
 
@@ -42,21 +48,21 @@ Support for individual CXSMILES extensions depends on the configured Indigo serv
 
 ### Rendered examples
 
-![structure](https://github.com/xaya1001/obsidian-ketcher-smiles/blob/master/img/Berbamine.png)
+![structure](img/Berbamine.png)
 
 ---
 
-![twoReaction](https://github.com/xaya1001/obsidian-ketcher-smiles/blob/master/img/twoReaction.png)
+![twoReaction](img/twoReaction.png)
 
 ---
 
-![cxsmiles](https://github.com/xaya1001/obsidian-ketcher-smiles/blob/master/img/cxsmiles.png)
+![cxsmiles](img/cxsmiles.png)
 
 ## Compatibility Note
 Due to overlapping functionalities, please be aware that this plugin may conflict with the [Obsidian-Chem](https://github.com/Acylation/obsidian-chem) plugin, as both plugins transform 'smiles' code blocks. Therefore, we recommend not enabling both plugins simultaneously to avoid any potential issues.
 
 ## Settings
-Choose SVG or PNG, the rendering server, and a maximum image width in pixels. This sets the grid column width. Images keep their original size unless they need to shrink to fit the column or the note. Enter a positive whole number. An empty or invalid width resets to 300.
+Choose SVG or PNG, the rendering server, and a maximum image width in pixels. This sets the grid column width. Enter a positive whole number. An empty or invalid width resets to 300.
 
 **Dark mode** controls how images appear on dark screens.
 
@@ -69,9 +75,7 @@ Light themes, printing, and PDF exports use the original image colors.
 ## Render service
 In the settings, the 'server' field is set to a ketcher + indigo service hosted by epam.
 
-The plugin sends each structure without its caption to the server. It requests a 37 px bond length so structures that fit the column share the same scale. Wider images shrink proportionally, including their bonds and atom labels.
-
-The plugin requests multiple lines in parallel and displays them in note order. It keeps up to 200 images in memory per plugin session, reusing them for the same server, format, and SMILES.
+The plugin sends each structure without its caption to the server. It requests multiple lines in parallel and displays them in note order. It keeps up to 200 images in memory per plugin session, reusing them for the same server, format, and SMILES.
 
 server: `https://lifescience.opensource.epam.com`
 
