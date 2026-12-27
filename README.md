@@ -6,27 +6,38 @@ This plugin, empowered by [Ketcher](https://github.com/epam/ketcher), [Indigo](h
 This plugin allows you to represent chemical compounds in your notes using the SMILES notation. By simply writing the SMILES string inside a code block tagged with 'smiles', the plugin will render a visual representation of the chemical structure in the live preview mode.
 
 ## Usage
-1. Install the plugin in Obsidian. 
-2. In your markdown note, create a new code block.
-3. Tag the code block with 'smiles'.
-4. Inside the code block, write down the SMILES string of the chemical compound you wish to visualize.
+Install the plugin and write one structure or reaction per line in a `smiles` code block. Switch to Live Preview or Reading view to see the images. Click an image to copy its SMILES, including any CXSMILES extension, without the caption.
 
-Examples:
+Add `::` followed by a compound number or name to show a caption below the image. Only the first `::` separates the caption. You can mix labeled and unlabeled structures in one block.
+
+    ```smiles
+    CC#N :: 1
+    CCO :: Ethanol
+    CC(=O)O
+    ```
+
+### Structures and reactions
 
     ```smiles
     OC1=CC=C(CC2N(CCC3=CC(OC)=C(C(OC4=CC5=C(C=C4OC)CCN(C)C5C6)=C23)OC)C)C=C1OC7=CC=C6C=C7
     ```
----
+
     ```smiles
     COC1=CC=CC(C(SC)=O)=C1>>COC2=CC=CC(C([H])=O)=C2
     COC1=CC=CC(C(O)=O)=C1.OC>>COC2=CC=CC(C(OC)=O)=C2
     ```
----  
+
+### CXSMILES
+
+Keep the extension on the same line, with a space before the opening `|`. Preserve the semicolons inside `|$…$|` even when a label is empty. Add any caption after the closing `|`.
+
     ```smiles
-    *C(*)CC(*)CC(*)* |$;;Pol_p;;;Q_e;;;star_e;M_p$|
+    *C(*)CC(*)CC(*)* |$;;Pol_p;;;Q_e;;;star_e;M_p$| :: Polymer
     ```
 
-5. Switch to live preview mode or read mode to see the structure.
+Support for individual CXSMILES extensions depends on the configured Indigo service.
+
+### Rendered examples
 
 ![structure](https://github.com/xaya1001/obsidian-ketcher-smiles/blob/master/img/Berbamine.png)
 
@@ -42,10 +53,20 @@ Examples:
 Due to overlapping functionalities, please be aware that this plugin may conflict with the [Obsidian-Chem](https://github.com/Acylation/obsidian-chem) plugin, as both plugins transform 'smiles' code blocks. Therefore, we recommend not enabling both plugins simultaneously to avoid any potential issues.
 
 ## Settings
-In the plugin settings, you can specify the width and format of the rendered image and the server address to use for rendering.
+Choose SVG or PNG, the rendering server, and an image width in pixels. Enter a positive whole number. An empty or invalid width resets to 300.
+
+**Dark mode** controls how images appear on dark screens.
+
+- **Auto** (default) inverts the lines and blends the background into your theme.
+- **Light card** places the original image on a rounded, light background.
+- **Off** displays the original image unchanged.
+
+Light themes, printing, and PDF exports use the original image colors.
 
 ## Render service
 In the settings, the 'server' field is set to a ketcher + indigo service hosted by epam.
+
+The plugin sends each structure without its caption to the server. It requests multiple lines in parallel and displays them in note order. It keeps up to 200 images in memory per plugin session, reusing them for the same server, format, and SMILES.
 
 server: `https://lifescience.opensource.epam.com`
 

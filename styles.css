@@ -1,42 +1,79 @@
-/*
-
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
-
-If your plugin does not need CSS, delete this file.
-
-*/
 .chemical-structure-container {
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--size-4-3);
 }
 
-.chemical-structure-image {
-    margin-right: 10px;
+.chemical-structure-container .chemical-structure-figure {
+    margin: 0;
+    max-width: 100%;
+}
+
+.chemical-structure-container .chemical-structure-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    cursor: pointer;
+}
+
+.chemical-structure-figure .chemical-structure-image {
+    width: 100%;
+}
+
+.chemical-structure-caption {
+    margin-top: var(--size-4-1);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+@media screen {
+    .theme-dark .chemical-structure-container[data-dark-mode="auto"] .chemical-structure-image {
+        filter: invert(1) hue-rotate(180deg);
+        mix-blend-mode: screen;
+    }
+
+    .theme-dark .chemical-structure-container[data-dark-mode="light-card"] .chemical-structure-image {
+        background: var(--color-base-100);
+        border-radius: var(--radius-m);
+    }
+}
+
+@media print {
+    .chemical-structure-image {
+        background: white;
+    }
+
+    .chemical-structure-figure {
+        break-inside: avoid;
+    }
 }
 
 .chemical-structure-error {
-    padding: 1em;
-    background: #fff0f0;
-    border: 2px solid #ffb3b3;
-    border-radius: 5px;
-    margin: 10px 0;
-  }
-  
-  .chemical-structure-error strong {
-    color: #d8000c;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: var(--size-4-3);
+    background: var(--background-secondary);
+    color: var(--text-normal);
+    border-radius: var(--radius-m);
+    overflow-wrap: anywhere;
+}
+
+.chemical-structure-error strong {
+    color: var(--text-error);
     display: block;
-    margin-bottom: 0.5em;
-  }
-  
-  .chemical-structure-error details {
-    margin: 0.5em 0;
-  }
-  
-  .chemical-structure-error code {
+}
+
+.chemical-structure-error details {
+    margin: var(--size-4-2) 0;
+}
+
+.chemical-structure-error pre,
+.chemical-structure-error code {
     display: block;
-    padding: 0.5em;
-    background: #fff;
-    border: 1px solid #ddd;
-    margin-top: 0.5em;
-  }
+    padding: var(--size-4-2);
+    background: var(--background-primary);
+    color: var(--text-normal);
+    white-space: pre-wrap;
+}
