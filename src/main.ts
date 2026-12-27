@@ -3,7 +3,7 @@ import { Notice, Plugin, requestUrl } from 'obsidian';
 import ChemicalStructureRendererSettingsTab from './settings-tab';
 import {
   DarkMode, DEFAULT_WIDTH, ImageCache, ImageFormat, imageDataUrl,
-  normalizeWidth, parseStructureLine, renderUrl,
+  normalizeWidth, parseStructureLine, renderBody, renderUrl, splitCaption,
 } from './utils';
 
 interface ChemicalStructureRendererSettings {
@@ -44,12 +44,7 @@ export default class ChemicalStructureRendererPlugin extends Plugin {
           'Content-Type': 'application/json',
           'Accept': format,
         },
-        body: JSON.stringify({
-          struct: smiles,
-          query: '',
-          output_format: format,
-          options: {},
-        }),
+        body: renderBody(smiles, format),
         throw: false,
       });
 
@@ -87,19 +82,18 @@ export default class ChemicalStructureRendererPlugin extends Plugin {
         }
       });
 
-      const width = this.settings.width + 'px';
-      if (!caption) {
-        image.style.width = width;
-        return image;
-      }
-
       const figure = document.createElement('figure');
       figure.className = 'chemical-structure-figure';
-      figure.style.width = width;
-      const label = document.createElement('figcaption');
-      label.className = 'chemical-structure-caption';
-      label.textContent = caption;
-      figure.append(image, label);
+      figure.append(image);
+      if (caption) {
+        const label = document.createElement('figcaption');
+        label.className = 'chemical-structure-caption';
+        const { bold, regular } = splitCaption(caption);
+        const number = document.createElement('strong');
+        number.textContent = bold;
+        label.append(number, regular);
+        figure.append(label);
+      }
       return figure;
     } catch (error) {
       console.error(`Rendering Error: ${error}`);
@@ -129,6 +123,7 @@ export default class ChemicalStructureRendererPlugin extends Plugin {
     const container = document.createElement('div');
     container.className = 'chemical-structure-container';
     container.dataset.darkMode = this.settings.darkMode;
+    container.style.setProperty('--chemical-structure-width', this.settings.width + 'px');
     const images = await Promise.all(structures.map(line => this.renderImage(line)));
     container.append(...images);
     el.appendChild(container);

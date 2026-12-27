@@ -6,15 +6,24 @@ This plugin, empowered by [Ketcher](https://github.com/epam/ketcher), [Indigo](h
 This plugin allows you to represent chemical compounds in your notes using the SMILES notation. By simply writing the SMILES string inside a code block tagged with 'smiles', the plugin will render a visual representation of the chemical structure in the live preview mode.
 
 ## Usage
-Install the plugin and write one structure or reaction per line in a `smiles` code block. Switch to Live Preview or Reading view to see the images. Click an image to copy its SMILES, including any CXSMILES extension, without the caption.
+Install the plugin and write one structure or reaction per line in a `smiles` code block. Switch to Live Preview or Reading view to see the images. Click an image or focus it and press Enter or Space to copy its SMILES, including any CXSMILES extension, without the caption.
 
-Add `::` followed by a compound number or name to show a caption below the image. Only the first `::` separates the caption. You can mix labeled and unlabeled structures in one block.
+### Journal-style grids and captions
+
+In 1.3.1, multiple structures in one block form a grid with extra space between rows and columns. Each row centers the structures vertically and aligns the first lines of their captions on a common baseline.
+
+Indigo draws bonds at 37 px to keep bond lengths and atom labels consistent. Small images stay at their original size. Wider images shrink proportionally to fit the maximum image width (300 px by default) or the note, whichever is narrower.
+
+Use `::` to add a centered caption. Only the first `::` separates the caption from the SMILES. You can mix labeled and unlabeled structures.
 
     ```smiles
     CC#N :: 1
-    CCO :: Ethanol
+    CCO :: 1a
+    CC(=O)Oc1ccccc1C(=O)O :: 92: Aspirin
     CC(=O)O
     ```
+
+Standalone labels such as **1** and **1a** appear in bold. In **92**: Aspirin, the colon and name use regular weight. When the first `:` or `：` has text on both sides, only the text before it is bold.
 
 ### Structures and reactions
 
@@ -39,21 +48,25 @@ Support for individual CXSMILES extensions depends on the configured Indigo serv
 
 ### Rendered examples
 
-![structure](https://github.com/xaya1001/obsidian-ketcher-smiles/blob/master/img/Berbamine.png)
+![Journal-style grid and dark mode](img/journal-grid.png)
 
 ---
 
-![twoReaction](https://github.com/xaya1001/obsidian-ketcher-smiles/blob/master/img/twoReaction.png)
+![structure](img/Berbamine.png)
 
 ---
 
-![cxsmiles](https://github.com/xaya1001/obsidian-ketcher-smiles/blob/master/img/cxsmiles.png)
+![twoReaction](img/twoReaction.png)
+
+---
+
+![cxsmiles](img/cxsmiles.png)
 
 ## Compatibility Note
 Due to overlapping functionalities, please be aware that this plugin may conflict with the [Obsidian-Chem](https://github.com/Acylation/obsidian-chem) plugin, as both plugins transform 'smiles' code blocks. Therefore, we recommend not enabling both plugins simultaneously to avoid any potential issues.
 
 ## Settings
-Choose SVG or PNG, the rendering server, and an image width in pixels. Enter a positive whole number. An empty or invalid width resets to 300.
+Choose SVG or PNG, the rendering server, and a maximum image width in pixels. This sets the grid column width. Enter a positive whole number. An empty or invalid width resets to 300.
 
 **Dark mode** controls how images appear on dark screens.
 

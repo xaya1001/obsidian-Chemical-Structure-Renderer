@@ -17,7 +17,7 @@ export default class ChemicalStructureRendererSettingsTab extends PluginSettingT
     containerEl.createEl('h2', { text: 'Chemical Structure Renderer Plugin Settings' });
 
     new Setting(containerEl)
-      .setName('Width')
+      .setName('Maximum image width')
       .setDesc(`Enter a positive whole number in pixels. Empty or invalid values reset to ${DEFAULT_WIDTH}.`)
       .addText(text => {
         text.setPlaceholder(DEFAULT_WIDTH)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  ImageCache, imageDataUrl, normalizeWidth, parseStructureLine, renderUrl,
+  ImageCache, imageDataUrl, normalizeWidth, parseStructureLine, renderBody, renderUrl, splitCaption,
 } from '../src/utils.ts';
 
 test('only the first :: separates a caption from a structure', () => {
@@ -11,6 +11,17 @@ test('only the first :: separates a caption from a structure', () => {
   assert.deepEqual(parseStructureLine(` ${smiles} :: 2 :: Polymer\r`), {
     smiles, caption: '2 :: Polymer',
   });
+});
+
+test('standalone captions and captions with an empty side stay bold', () => {
+  for (const caption of ['92', '1a', 'Compound 1', ': Aspirin: acid', '1a：  ']) {
+    assert.deepEqual(splitCaption(caption), { bold: caption, regular: '' });
+  }
+});
+
+test('the first colon and the name keep their original text in regular weight', () => {
+  assert.deepEqual(splitCaption('92: Aspirin'), { bold: '92', regular: ': Aspirin' });
+  assert.deepEqual(splitCaption('1a：名称: 别名'), { bold: '1a', regular: '：名称: 别名' });
 });
 
 test('image data URLs use the correct MIME type for each format', () => {
@@ -33,6 +44,16 @@ test('width accepts only positive whole pixels', () => {
 
 const svg = 'image/svg;base64';
 const png = 'image/png;base64';
+
+test('Indigo receives the same bond length for different structures and formats', () => {
+  for (const [line, format] of [['CC#N :: 91', svg], ['CC(=O)Oc1ccccc1C(=O)O :: 92: Aspirin', png]]) {
+    const { smiles } = parseStructureLine(line);
+    const body = JSON.parse(renderBody(smiles, format));
+    assert.equal(body.struct, smiles);
+    assert.equal(body.output_format, format);
+    assert.equal(body.options['render-bond-length'], 37);
+  }
+});
 
 test('concurrent renders share a request only for the same server, format and SMILES', async () => {
   const cache = new ImageCache();
