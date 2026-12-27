@@ -48,6 +48,10 @@ Support for individual CXSMILES extensions depends on the configured Indigo serv
 
 ### Rendered examples
 
+![Journal-style grid and dark mode](img/journal-grid.png)
+
+---
+
 ![structure](img/Berbamine.png)
 
 ---
